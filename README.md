@@ -1,17 +1,110 @@
-# React + Vite
+# 🎬 StreamVibe – Streaming Platform Homepage
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+StreamVibe is a modern and responsive streaming platform homepage inspired by popular entertainment platforms like Netflix. It is built using React.js, Vite, and CSS.
 
-Currently, two official plugins are available:
+This project was developed as part of my Week 1 Internship Assignment to practice React components, props, reusable UI, and responsive web design.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+- Responsive Navigation Bar
+- Hero Section with Featured Content
+- Video Player with Native HTML Controls
+- Dynamic Movie and TV Show Cards
+- Reusable React Components
+- Props for Passing Data Between Components
+- Dynamic Content Rendering Using `.map()`
+- Horizontal Scrolling Movie Sections
+- Interactive Card Hover Effects
+- Responsive Design for Desktop, Tablet, and Mobile
+- Modern Dark Theme
+- Responsive Footer
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technologies Used
 
-## Expanding the ESLint configuration
+- React.js
+- Vite
+- JavaScript (ES6+)
+- HTML5
+- CSS3
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# streamvibe" 
+## 📁 Project Structure
+
+```text
+streamvibe/
+│
+├── public/
+│   └── trailer.mp4
+│
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Hero.jsx
+│   │   ├── ShowCard.jsx
+│   │   ├── ShowRow.jsx
+│   │   └── Footer.jsx
+│   │
+│   ├── data/
+│   │   └── shows.js
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/maharhameed4-tech/streamvibe.git
+```
+
+### 2. Navigate to Project Folder
+
+```bash
+cd streamvibe
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start Development Server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal to view the application.
+
+## 🎯 Learning Objectives
+
+Through this project, I practiced:
+
+- Creating reusable React components.
+- Passing data using props.
+- Rendering dynamic content with `.map()`.
+- Using unique keys in React lists.
+- Creating responsive layouts with CSS.
+- Implementing horizontal scrolling and hover effects.
+
+## 👨‍💻 Developer
+
+**Abdul Hameed**
+
+GitHub: [maharhameed4-tech](https://github.com/maharhameed4-tech)
+
+Project Repository: [StreamVibe](https://github.com/maharhameed4-tech/streamvibe)
+
+---
+
+⭐ If you like this project, feel free to explore the repository!
