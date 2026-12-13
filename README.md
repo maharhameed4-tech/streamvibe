@@ -1,110 +1,114 @@
-# 🎬 StreamVibe – Streaming Platform Homepage
+# 🎬 StreamVibe – Movie & TV Show Discovery Platform
 
-StreamVibe is a modern and responsive streaming platform homepage inspired by popular entertainment platforms like Netflix. It is built using React.js, Vite, and CSS.
-
-This project was developed as part of my Week 1 Internship Assignment to practice React components, props, reusable UI, and responsive web design.
+StreamVibe is a modern and responsive movie and TV show discovery web application built with React. It provides an interactive experience where users can explore shows, filter by genre, view show details, and manage their personal watchlist.
 
 ## 🚀 Features
 
-- Responsive Navigation Bar
-- Hero Section with Featured Content
-- Video Player with Native HTML Controls
-- Dynamic Movie and TV Show Cards
-- Reusable React Components
-- Props for Passing Data Between Components
-- Dynamic Content Rendering Using `.map()`
-- Horizontal Scrolling Movie Sections
-- Interactive Card Hover Effects
-- Responsive Design for Desktop, Tablet, and Mobile
-- Modern Dark Theme
-- Responsive Footer
+- **Modern UI:** Clean and attractive streaming-platform design.
+- **Genre Filtering:** Filter shows by Action, Comedy, and Drama.
+- **Show Details Modal:** View posters, descriptions, ratings, release years, and genres.
+- **My Watchlist:** Add and remove favorite shows.
+- **Duplicate Prevention:** Prevents adding the same show multiple times.
+- **Dynamic Watchlist Count:** Displays the total saved shows in the navbar.
+- **Responsive Design:** Supports desktop, tablet, and mobile screens.
+- **Keyboard Support:** Close the show details modal using the Escape key.
+- **Interactive Cards:** Click show cards to explore details.
 
 ## 🛠️ Technologies Used
 
 - React.js
-- Vite
 - JavaScript (ES6+)
 - HTML5
 - CSS3
+- React Hooks (`useState`, `useEffect`)
+- Vite
 
-## 📁 Project Structure
+## 📸 Project Screenshots
+
+Add your project screenshots here:
+
+<!-- Upload screenshots to your GitHub repository and add their image paths below. -->
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run StreamVibe locally.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/maharhameed4-tech/streamvibe.git
+```
+
+**2. Open the project folder**
+
+```bash
+cd streamvibe
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
+
+```bash
+npm run dev
+```
+
+**5. Open in your browser**
+
+Visit the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+## 📂 Project Structure
 
 ```text
 streamvibe/
-│
 ├── public/
-│   └── trailer.mp4
-│
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.jsx
 │   │   ├── Hero.jsx
 │   │   ├── ShowCard.jsx
 │   │   ├── ShowRow.jsx
-│   │   └── Footer.jsx
-│   │
+│   │   └── ShowModal.jsx
 │   ├── data/
 │   │   └── shows.js
-│   │
 │   ├── App.jsx
 │   ├── App.css
-│   ├── index.css
 │   └── main.jsx
-│
 ├── index.html
 ├── package.json
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
-
-Follow these steps to run the project locally.
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/maharhameed4-tech/streamvibe.git
-```
-
-### 2. Navigate to Project Folder
-
-```bash
-cd streamvibe
-```
-
-### 3. Install Dependencies
-
-```bash
-npm install
-```
-
-### 4. Start Development Server
-
-```bash
-npm run dev
-```
-
-Open the local URL displayed in your terminal to view the application.
-
 ## 🎯 Learning Objectives
 
-Through this project, I practiced:
+This project demonstrates practical knowledge of:
 
-- Creating reusable React components.
-- Passing data using props.
-- Rendering dynamic content with `.map()`.
-- Using unique keys in React lists.
-- Creating responsive layouts with CSS.
-- Implementing horizontal scrolling and hover effects.
+- React component architecture
+- Managing state with React Hooks
+- Passing data through props
+- Rendering dynamic lists
+- Conditional rendering
+- Event handling and event propagation
+- Array methods such as `map()`, `filter()`, and `includes()`
+- Responsive CSS design
 
 ## 👨‍💻 Developer
 
 **Abdul Hameed**
 
-GitHub: [maharhameed4-tech](https://github.com/maharhameed4-tech)
-
-Project Repository: [StreamVibe](https://github.com/maharhameed4-tech/streamvibe)
+- GitHub: [maharhameed4-tech](https://github.com/maharhameed4-tech)
+- Project Repository: [StreamVibe](https://github.com/maharhameed4-tech/streamvibe)
 
 ---
 
-⭐ If you like this project, feel free to explore the repository!
+⭐ If you like this project, feel free to explore the repository and share your feedback!
+
+**Built with ❤️ using React.js**
