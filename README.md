@@ -1,18 +1,25 @@
 # 🎬 StreamVibe – Movie & TV Show Discovery Platform
 
-StreamVibe is a modern and responsive movie and TV show discovery web application built with React. It provides an interactive experience where users can explore shows, filter by genre, view show details, and manage their personal watchlist.
+StreamVibe is a modern and responsive movie and TV show discovery platform built with React.js. Users can explore TV shows, search for their favorite shows, view detailed information, discover actors, and manage their personal watchlist.
+
+The application uses the **TVMaze API** to fetch real-time show information.
 
 ## 🚀 Features
 
 - **Modern UI:** Clean and attractive streaming-platform design.
-- **Genre Filtering:** Filter shows by Action, Comedy, and Drama.
-- **Show Details Modal:** View posters, descriptions, ratings, release years, and genres.
+- **TVMaze API Integration:** Fetch real TV shows from the TVMaze API.
+- **Explore Shows:** Browse dynamically loaded TV shows.
+- **Search Functionality:** Search TV shows by name.
+- **Genre Filtering:** Filter shows by genre.
+- **Individual Show Details:** View detailed information about each show.
+- **Show Ratings:** Display show ratings, release year, and status.
+- **Cast & Actors:** Explore actors and their character names.
 - **My Watchlist:** Add and remove favorite shows.
-- **Duplicate Prevention:** Prevents adding the same show multiple times.
-- **Dynamic Watchlist Count:** Displays the total saved shows in the navbar.
+- **Dynamic Watchlist Count:** Display saved shows in the navbar.
+- **React Router:** Navigate between the homepage and individual show pages.
+- **Refresh Support:** Individual show pages load correctly after browser refresh.
+- **Loading & Error States:** Display appropriate messages while fetching API data.
 - **Responsive Design:** Supports desktop, tablet, and mobile screens.
-- **Keyboard Support:** Close the show details modal using the Escape key.
-- **Interactive Cards:** Click show cards to explore details.
 
 ## 🛠️ Technologies Used
 
@@ -21,7 +28,26 @@ StreamVibe is a modern and responsive movie and TV show discovery web applicatio
 - HTML5
 - CSS3
 - React Hooks (`useState`, `useEffect`)
+- React Router DOM
+- TVMaze REST API
+- Fetch API
 - Vite
+
+## 🌐 API Integration
+
+StreamVibe uses the free TVMaze API.
+
+**All Shows:**
+`https://api.tvmaze.com/shows`
+
+**Search Shows:**
+`https://api.tvmaze.com/search/shows?q=batman`
+
+**Individual Show Details:**
+`https://api.tvmaze.com/shows/1`
+
+**Show Cast:**
+`https://api.tvmaze.com/shows/1/cast`
 
 ## 📸 Project Screenshots
 
@@ -76,7 +102,8 @@ streamvibe/
 │   │   ├── Hero.jsx
 │   │   ├── ShowCard.jsx
 │   │   ├── ShowRow.jsx
-│   │   └── ShowModal.jsx
+│   │   ├── ShowModal.jsx
+│   │   └── ShowPage.jsx
 │   ├── data/
 │   │   └── shows.js
 │   ├── App.jsx
@@ -92,12 +119,15 @@ streamvibe/
 This project demonstrates practical knowledge of:
 
 - React component architecture
-- Managing state with React Hooks
-- Passing data through props
-- Rendering dynamic lists
+- State management with React Hooks
+- API integration using Fetch API
+- Working with REST APIs
+- React Router and dynamic routes
+- Dynamic search functionality
 - Conditional rendering
-- Event handling and event propagation
-- Array methods such as `map()`, `filter()`, and `includes()`
+- Loading and error handling
+- Rendering dynamic lists using `map()`
+- Array methods such as `filter()` and `includes()`
 - Responsive CSS design
 
 ## 👨‍💻 Developer

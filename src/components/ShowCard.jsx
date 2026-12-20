@@ -1,16 +1,25 @@
 
+import { useNavigate } from "react-router-dom";
+
 function ShowCard({
   show,
-  onShowClick,
   isInWatchlist,
   onToggleWatchlist
 }) {
+  const navigate = useNavigate();
+
   return (
     <div
       className="show-card"
-      onClick={() => onShowClick(show)}
+      onClick={() => navigate(`/show/${show.id}`)}
     >
-      <img src={show.poster} alt={show.title} />
+      <img
+        src={
+          show.poster ||
+          "https://placehold.co/300x450?text=No+Poster"
+        }
+        alt={show.title}
+      />
 
       <div className="card-info">
         <h3>{show.title}</h3>

@@ -1,35 +1,126 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ShowRow from "./components/ShowRow";
-import ShowModal from "./components/ShowModal";
-import { shows } from "./data/shows";
+import ShowPage from "./components/ShowPage";
 import Footer from "./components/Footer";
 
 import "./App.css";
 
+const formatShow = (item) => ({
+  id: item.id,
+  title: item.name,
+  poster: item.image?.medium || "",
+  rating: item.rating?.average ?? "N/A",
+  genres: item.genres || [],
+  genre: item.genres?.join(", ") || "Unknown",
+  year: item.premiered
+    ? item.premiered.slice(0, 4)
+    : "N/A",
+  description: item.summary
+    ? item.summary.replace(/<[^>]+>/g, "").trim()
+    : "No description available."
+});
+
 function App() {
+  const [shows, setShows] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const [searchResults, setSearchResults] = useState([]);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchError, setSearchError] = useState("");
+  const [hasSearched, setHasSearched] = useState(false);
+
   const [selectedGenre, setSelectedGenre] = useState("All");
-  const [selectedShow, setSelectedShow] = useState(null);
   const [watchlist, setWatchlist] = useState([]);
 
-  // Get available genres from shows data
-  const genres = ["All", ...new Set(shows.map((show) => show.genre))];
+  // Fetch all shows
+  useEffect(() => {
+    const controller = new AbortController();
 
-  // Filter shows by selected genre
+    const fetchShows = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(
+          "https://api.tvmaze.com/shows",
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch shows");
+        }
+
+        const data = await response.json();
+        setShows(data.map(formatShow));
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError("Unable to load shows. Please try again.");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchShows();
+
+    return () => controller.abort();
+  }, []);
+
+  // Search shows
+  const handleSearch = async (term) => {
+    try {
+      setSearchLoading(true);
+      setSearchError("");
+      setHasSearched(true);
+      setSearchResults([]);
+
+      const response = await fetch(
+        `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(term)}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Search failed");
+      }
+
+      const data = await response.json();
+
+      setSearchResults(
+        data.map((item) => formatShow(item.show))
+      );
+    } catch {
+      setSearchError("Unable to search shows. Please try again.");
+    } finally {
+      setSearchLoading(false);
+    }
+  };
+
+  // Genres
+  const genres = [
+    "All",
+    ...new Set(shows.flatMap((show) => show.genres))
+  ];
+
   const filteredShows =
     selectedGenre === "All"
       ? shows
-      : shows.filter((show) => show.genre === selectedGenre);
+      : shows.filter((show) =>
+          show.genres.includes(selectedGenre)
+        );
 
-  // Get watchlist shows
+  // Watchlist
   const watchlistShows = shows.filter((show) =>
     watchlist.includes(show.id)
   );
 
-  // Add or remove shows from watchlist
   const toggleWatchlist = (showId) => {
     setWatchlist((prev) =>
       prev.includes(showId)
@@ -40,59 +131,131 @@ function App() {
 
   return (
     <div className="app">
-      <Navbar watchlistCount={watchlist.length} />
+      <Navbar
+        watchlistCount={watchlist.length}
+        onSearch={handleSearch}
+      />
 
-      <Hero />
+      <Routes>
+        {/* Home Page */}
+        <Route
+          path="/"
+          element={
+            <>
+              <Hero />
 
-      <main>
-        {/* My Watchlist */}
-        <ShowRow
-          title="❤️ My Watchlist"
-          shows={watchlistShows}
-          onShowClick={setSelectedShow}
-          watchlist={watchlist}
-          onToggleWatchlist={toggleWatchlist}
-          emptyMessage="Your watchlist is empty. Add your favorite shows!"
+              <main>
+                {loading && (
+                  <p className="loading-message">
+                    Loading shows... Please wait.
+                  </p>
+                )}
+
+                {error && (
+                  <div className="error-message">
+                    <p>{error}</p>
+                    <button onClick={() => window.location.reload()}>
+                      Try Again
+                    </button>
+                  </div>
+                )}
+
+                {!loading && !error && (
+                  <>
+                    {/* Search Results */}
+                    {hasSearched && (
+                      <section className="search-results-section">
+                        {searchLoading && (
+                          <p className="loading-message">
+                            Searching shows...
+                          </p>
+                        )}
+
+                        {searchError && (
+                          <p className="error-message">
+                            {searchError}
+                          </p>
+                        )}
+
+                        {!searchLoading && !searchError && (
+                          <ShowRow
+                            title="Search Results"
+                            shows={searchResults}
+                            onShowClick={() => {}}
+                            watchlist={watchlist}
+                            onToggleWatchlist={toggleWatchlist}
+                            emptyMessage="No shows found. Try another title!"
+                          />
+                        )}
+                      </section>
+                    )}
+
+                    {/* My Watchlist */}
+                    <ShowRow
+                      title="❤️ My Watchlist"
+                      shows={watchlistShows}
+                      onShowClick={() => {}}
+                      watchlist={watchlist}
+                      onToggleWatchlist={toggleWatchlist}
+                      emptyMessage="Your watchlist is empty. Add your favorite shows!"
+                    />
+
+                    {/* Genre Filter */}
+                    <section className="genre-section">
+                      <h2>Explore Shows</h2>
+
+                      <div className="genre-buttons">
+                        {genres.map((genre) => (
+                          <button
+                            key={genre}
+                            className={`genre-btn ${
+                              selectedGenre === genre ? "active" : ""
+                            }`}
+                            onClick={() => setSelectedGenre(genre)}
+                          >
+                            {genre}
+                          </button>
+                        ))}
+                      </div>
+                    </section>
+
+                    {/* All Shows */}
+                    <ShowRow
+                      title={`${selectedGenre} Shows`}
+                      shows={filteredShows}
+                      onShowClick={() => {}}
+                      watchlist={watchlist}
+                      onToggleWatchlist={toggleWatchlist}
+                    />
+                  </>
+                )}
+              </main>
+            </>
+          }
         />
 
-        {/* Genre Filter */}
-        <section className="genre-section">
-          <h2>Explore Shows</h2>
-
-          <div className="genre-buttons">
-            {genres.map((genre) => (
-              <button
-                key={genre}
-                className={`genre-btn ${
-                  selectedGenre === genre ? "active" : ""
-                }`}
-                onClick={() => setSelectedGenre(genre)}
-              >
-                {genre}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* Filtered Shows */}
-        <ShowRow
-          title={`${selectedGenre} Shows`}
-          shows={filteredShows}
-          onShowClick={setSelectedShow}
-          watchlist={watchlist}
-          onToggleWatchlist={toggleWatchlist}
+        {/* Individual Show Page */}
+        <Route
+          path="/show/:id"
+          element={
+            <ShowPage
+              watchlist={watchlist}
+              onToggleWatchlist={toggleWatchlist}
+            />
+          }
         />
-      </main>
 
-      {/* Show Details Modal */}
-      {selectedShow && (
-        <ShowModal
-          show={selectedShow}
-          onClose={() => setSelectedShow(null)}
-          isInWatchlist={watchlist.includes(selectedShow.id)}
-          onToggleWatchlist={toggleWatchlist}
+        {/* Invalid URL */}
+        <Route
+          path="*"
+          element={
+            <div className="show-page-message">
+              <h2>Page Not Found</h2>
+              <a href="/">Back to Home</a>
+            </div>
+          }
         />
-      )}
+      </Routes>
 
       <Footer />
     </div>
