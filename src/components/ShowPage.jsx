@@ -1,15 +1,22 @@
 
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useWatchlist } from "../context/WatchlistContext";
+import StarRating from "./StarRating";
 
-function ShowPage({ watchlist, onToggleWatchlist }) {
+function ShowPage() {
   const { id } = useParams();
+
+  const {
+    add,
+    remove,
+    isInWatchlist
+  } = useWatchlist();
 
   const [show, setShow] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Cast states
   const [cast, setCast] = useState([]);
   const [castLoading, setCastLoading] = useState(true);
 
@@ -103,7 +110,15 @@ function ShowPage({ watchlist, onToggleWatchlist }) {
     );
   }
 
-  const isInWatchlist = watchlist.includes(show.id);
+  const inWatchlist = isInWatchlist(show.id);
+
+  const handleWatchlist = () => {
+    if (inWatchlist) {
+      remove(show.id);
+    } else {
+      add(show);
+    }
+  };
 
   const summary = show.summary
     ? show.summary.replace(/<[^>]+>/g, "").trim()
@@ -168,11 +183,14 @@ function ShowPage({ watchlist, onToggleWatchlist }) {
               "Not available"}
           </p>
 
+          {/* User Star Rating */}
+          <StarRating showId={show.id} />
+
           <button
             className="detail-watchlist-btn"
-            onClick={() => onToggleWatchlist(show.id)}
+            onClick={handleWatchlist}
           >
-            {isInWatchlist
+            {inWatchlist
               ? "❤️ Remove from Watchlist"
               : "🤍 Add to Watchlist"}
           </button>

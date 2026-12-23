@@ -1,12 +1,26 @@
 
 import { useEffect } from "react";
+import { useWatchlist } from "../context/WatchlistContext";
 
-function ShowModal({
-  show,
-  onClose,
-  isInWatchlist,
-  onToggleWatchlist
-}) {
+function ShowModal({ show, onClose }) {
+  const {
+    add,
+    remove,
+    isInWatchlist
+  } = useWatchlist();
+
+  const inWatchlist = show
+    ? isInWatchlist(show.id)
+    : false;
+
+  const handleWatchlist = () => {
+    if (inWatchlist) {
+      remove(show.id);
+    } else {
+      add(show);
+    }
+  };
+
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -55,9 +69,9 @@ function ShowModal({
 
           <button
             className="modal-watchlist-btn"
-            onClick={() => onToggleWatchlist(show.id)}
+            onClick={handleWatchlist}
           >
-            {isInWatchlist ? "Remove" : "Add to Watchlist"}
+            {inWatchlist ? "Remove" : "Add to Watchlist"}
           </button>
         </div>
       </div>

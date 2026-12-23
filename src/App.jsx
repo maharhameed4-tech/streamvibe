@@ -1,12 +1,12 @@
 
 import { useEffect, useState } from "react";
-
 import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ShowRow from "./components/ShowRow";
 import ShowPage from "./components/ShowPage";
+import WatchlistPage from "./pages/WatchlistPage";
 import Footer from "./components/Footer";
 
 import "./App.css";
@@ -37,7 +37,6 @@ function App() {
   const [hasSearched, setHasSearched] = useState(false);
 
   const [selectedGenre, setSelectedGenre] = useState("All");
-  const [watchlist, setWatchlist] = useState([]);
 
   // Fetch all shows
   useEffect(() => {
@@ -116,25 +115,9 @@ function App() {
           show.genres.includes(selectedGenre)
         );
 
-  // Watchlist
-  const watchlistShows = shows.filter((show) =>
-    watchlist.includes(show.id)
-  );
-
-  const toggleWatchlist = (showId) => {
-    setWatchlist((prev) =>
-      prev.includes(showId)
-        ? prev.filter((id) => id !== showId)
-        : [...prev, showId]
-    );
-  };
-
   return (
     <div className="app">
-      <Navbar
-        watchlistCount={watchlist.length}
-        onSearch={handleSearch}
-      />
+      <Navbar onSearch={handleSearch} />
 
       <Routes>
         {/* Home Page */}
@@ -154,6 +137,7 @@ function App() {
                 {error && (
                   <div className="error-message">
                     <p>{error}</p>
+
                     <button onClick={() => window.location.reload()}>
                       Try Again
                     </button>
@@ -181,24 +165,11 @@ function App() {
                           <ShowRow
                             title="Search Results"
                             shows={searchResults}
-                            onShowClick={() => {}}
-                            watchlist={watchlist}
-                            onToggleWatchlist={toggleWatchlist}
                             emptyMessage="No shows found. Try another title!"
                           />
                         )}
                       </section>
                     )}
-
-                    {/* My Watchlist */}
-                    <ShowRow
-                      title="❤️ My Watchlist"
-                      shows={watchlistShows}
-                      onShowClick={() => {}}
-                      watchlist={watchlist}
-                      onToggleWatchlist={toggleWatchlist}
-                      emptyMessage="Your watchlist is empty. Add your favorite shows!"
-                    />
 
                     {/* Genre Filter */}
                     <section className="genre-section">
@@ -223,9 +194,6 @@ function App() {
                     <ShowRow
                       title={`${selectedGenre} Shows`}
                       shows={filteredShows}
-                      onShowClick={() => {}}
-                      watchlist={watchlist}
-                      onToggleWatchlist={toggleWatchlist}
                     />
                   </>
                 )}
@@ -237,12 +205,13 @@ function App() {
         {/* Individual Show Page */}
         <Route
           path="/show/:id"
-          element={
-            <ShowPage
-              watchlist={watchlist}
-              onToggleWatchlist={toggleWatchlist}
-            />
-          }
+          element={<ShowPage />}
+        />
+
+        {/* Watchlist Page */}
+        <Route
+          path="/watchlist"
+          element={<WatchlistPage />}
         />
 
         {/* Invalid URL */}

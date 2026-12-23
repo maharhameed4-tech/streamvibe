@@ -1,12 +1,27 @@
 
 import { useNavigate } from "react-router-dom";
+import { useWatchlist } from "../context/WatchlistContext";
 
-function ShowCard({
-  show,
-  isInWatchlist,
-  onToggleWatchlist
-}) {
+function ShowCard({ show }) {
   const navigate = useNavigate();
+
+  const {
+    add,
+    remove,
+    isInWatchlist
+  } = useWatchlist();
+
+  const inWatchlist = isInWatchlist(show.id);
+
+  const handleWatchlist = (event) => {
+    event.stopPropagation();
+
+    if (inWatchlist) {
+      remove(show.id);
+    } else {
+      add(show);
+    }
+  };
 
   return (
     <div
@@ -33,12 +48,9 @@ function ShowCard({
 
         <button
           className="card-watchlist-btn"
-          onClick={(event) => {
-            event.stopPropagation();
-            onToggleWatchlist(show.id);
-          }}
+          onClick={handleWatchlist}
         >
-          {isInWatchlist ? "Remove" : "Add to Watchlist"}
+          {inWatchlist ? "Remove" : "Add to Watchlist"}
         </button>
       </div>
     </div>

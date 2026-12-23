@@ -4,9 +4,6 @@ import ShowCard from "./ShowCard";
 function ShowRow({
   title,
   shows,
-  onShowClick,
-  watchlist,
-  onToggleWatchlist,
   emptyMessage
 }) {
   return (
@@ -23,9 +20,6 @@ function ShowRow({
             <ShowCard
               key={show.id}
               show={show}
-              onShowClick={onShowClick}
-              isInWatchlist={watchlist.includes(show.id)}
-              onToggleWatchlist={onToggleWatchlist}
             />
           ))}
         </div>

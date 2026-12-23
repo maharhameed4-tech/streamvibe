@@ -1,8 +1,12 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useWatchlist } from "../context/WatchlistContext";
 
-function Navbar({ watchlistCount, onSearch }) {
+function Navbar({ onSearch }) {
   const [searchTerm, setSearchTerm] = useState("");
+
+  const { watchlist } = useWatchlist();
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -14,15 +18,23 @@ function Navbar({ watchlistCount, onSearch }) {
 
   return (
     <nav className="navbar">
-      <h2 className="logo">
+      <Link to="/" className="logo">
         Stream<span>Vibe</span>
-      </h2>
+      </Link>
 
       <ul className="nav-links">
-        <li>Home</li>
+        <li>
+          <Link to="/">Home</Link>
+        </li>
+
         <li>Movies</li>
         <li>Series</li>
-        <li>My List ({watchlistCount})</li>
+
+        <li>
+          <Link to="/watchlist">
+            My List ({watchlist.length})
+          </Link>
+        </li>
       </ul>
 
       <form className="search-form" onSubmit={handleSubmit}>

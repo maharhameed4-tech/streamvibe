@@ -1,24 +1,34 @@
 
-/* Main App */
+/* ============================= */
+/* MAIN APP */
+/* ============================= */
 
 .app {
   min-height: 100vh;
   overflow: hidden;
 }
 
-/* Navbar */
+/* ============================= */
+/* UPDATED NAVBAR - WEEK 4 */
+/* ============================= */
 
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 6%;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 6%;
   background: #17171d;
+  border-bottom: 1px solid #292932;
 }
 
 .logo {
   font-size: 28px;
+  font-weight: bold;
   color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -27,8 +37,11 @@
 
 .nav-links {
   display: flex;
-  gap: 30px;
+  align-items: center;
+  gap: 25px;
   list-style: none;
+  margin: 0;
+  padding: 0;
   color: #ccc;
 }
 
@@ -37,9 +50,55 @@
   transition: color 0.3s ease;
 }
 
-.nav-links li:hover {
+.nav-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-links li:hover,
+.nav-links a:hover {
   color: #e50914;
 }
+
+/* Navbar Search */
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-form input {
+  width: 180px;
+  padding: 10px 12px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  outline: none;
+  background: #25252d;
+  color: white;
+}
+
+.search-form input:focus {
+  border-color: #e50914;
+}
+
+.search-form button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #e50914;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.search-form button:hover,
+.profile-btn:hover {
+  background: #b80710;
+}
+
+/* Profile Button */
 
 .profile-btn {
   padding: 10px 20px;
@@ -48,9 +107,12 @@
   color: white;
   border: none;
   cursor: pointer;
+  transition: background 0.3s ease;
 }
 
-/* Hero Section */
+/* ============================= */
+/* HERO SECTION */
+/* ============================= */
 
 .hero {
   display: grid;
@@ -92,7 +154,9 @@
   display: block;
 }
 
-/* Show Sections */
+/* ============================= */
+/* SHOW SECTIONS */
+/* ============================= */
 
 .show-section {
   padding: 30px 6%;
@@ -105,7 +169,7 @@
   color: white;
 }
 
-/* Horizontal Scrolling Show Row */
+/* Horizontal Show Row */
 
 .show-row {
   display: flex;
@@ -132,7 +196,9 @@
   background: #222;
 }
 
-/* Show Cards */
+/* ============================= */
+/* SHOW CARDS */
+/* ============================= */
 
 .show-card {
   flex: 0 0 190px;
@@ -147,22 +213,7 @@
   transform: scale(1.04);
   cursor: pointer;
 }
-/* Genre Hover Effect */
 
-.card-genre {
-  margin-top: 10px;
-  color: #e50914;
-  font-size: 13px;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity 0.3s ease, max-height 0.3s ease;
-}
-
-.show-card:hover .card-genre {
-  opacity: 1;
-  max-height: 30px;
-}
 .show-card img {
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -187,99 +238,62 @@
   color: #bbb;
 }
 
+/* Genre Hover Effect */
+
+.card-genre {
+  margin-top: 10px;
+  color: #e50914;
+  font-size: 13px;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease, max-height 0.3s ease;
+}
+
+.show-card:hover .card-genre {
+  opacity: 1;
+  max-height: 30px;
+}
+
 .card-info p {
   margin-top: 10px;
   color: #e50914;
   font-size: 13px;
 }
 
-/* Laptop and Tablet Responsive */
+/* Watchlist Button */
 
-@media (max-width: 1024px) {
-  .hero {
-    gap: 25px;
-  }
-
-  .show-card {
-    flex: 0 0 175px;
-  }
+.card-watchlist-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 9px;
+  background: #33333d;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s ease;
 }
 
-/* Tablet */
-
-@media (max-width: 768px) {
-  .navbar {
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  .nav-links {
-    gap: 12px;
-    font-size: 13px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 35px 6%;
-  }
-
-  .hero-content h1 {
-    font-size: 32px;
-  }
-
-  .show-row {
-    gap: 15px;
-  }
-
-  .show-card {
-    flex: 0 0 165px;
-  }
+.card-watchlist-btn:hover {
+  background: #e50914;
+  border-color: #e50914;
 }
 
-/* Small Mobile */
+/* Empty Message */
 
-@media (max-width: 480px) {
-  .navbar {
-    padding: 18px 5%;
-  }
-
-  .logo {
-    font-size: 23px;
-  }
-
-  .nav-links {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .hero {
-    padding: 30px 5%;
-  }
-
-  .hero-content h1 {
-    font-size: 28px;
-  }
-
-  .show-section {
-    padding: 25px 5%;
-  }
-
-  .show-section h2 {
-    font-size: 20px;
-  }
-
-  .show-row {
-    gap: 12px;
-  }
-
-  .show-card {
-    flex: 0 0 140px;
-  }
+.empty-message {
+  color: #aaa;
+  background: #1d1d25;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
 }
 
-
-/* Footer */
+/* ============================= */
+/* FOOTER */
+/* ============================= */
 
 .footer {
   background: #17171d;
@@ -346,37 +360,8 @@
   color: #888;
 }
 
-/* Footer Responsive */
-
-@media (max-width: 768px) {
-  .footer-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
-
-  .footer-about {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer-container {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-about {
-    grid-column: auto;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-
 /* ============================= */
-/* WEEK 2 - GENRE FILTER */
+/* GENRE FILTER */
 /* ============================= */
 
 .genre-section {
@@ -406,12 +391,7 @@
   transition: all 0.3s ease;
 }
 
-.genre-btn:hover {
-  background: #e50914;
-  color: white;
-  border-color: #e50914;
-}
-
+.genre-btn:hover,
 .genre-btn.active {
   background: #e50914;
   color: white;
@@ -419,41 +399,7 @@
 }
 
 /* ============================= */
-/* WEEK 2 - WATCHLIST BUTTON */
-/* ============================= */
-
-.card-watchlist-btn {
-  width: 100%;
-  margin-top: 15px;
-  padding: 9px;
-  background: #33333d;
-  color: white;
-  border: 1px solid #555;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: all 0.3s ease;
-}
-
-.card-watchlist-btn:hover {
-  background: #e50914;
-  border-color: #e50914;
-}
-
-/* ============================= */
-/* WEEK 2 - EMPTY MESSAGE */
-/* ============================= */
-
-.empty-message {
-  color: #aaa;
-  background: #1d1d25;
-  padding: 25px;
-  border-radius: 8px;
-  text-align: center;
-}
-
-/* ============================= */
-/* WEEK 2 - SHOW DETAILS MODAL */
+/* SHOW DETAILS MODAL */
 /* ============================= */
 
 .modal-overlay {
@@ -561,54 +507,8 @@
 }
 
 /* ============================= */
-/* WEEK 2 - RESPONSIVE MODAL */
+/* LOADING AND ERROR */
 /* ============================= */
-
-@media (max-width: 600px) {
-  .genre-section {
-    padding: 25px 5%;
-  }
-
-  .genre-section h2 {
-    font-size: 20px;
-  }
-
-  .genre-buttons {
-    gap: 8px;
-  }
-
-  .genre-btn {
-    padding: 9px 15px;
-    font-size: 12px;
-  }
-
-  .show-modal {
-    flex-direction: column;
-    max-width: 380px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 25px 18px;
-    gap: 15px;
-  }
-
-  .modal-poster {
-    width: 150px;
-    max-height: 210px;
-  }
-
-  .modal-content h2 {
-    font-size: 22px;
-  }
-
-  .modal-details {
-    gap: 10px;
-  }
-
-  .modal-watchlist-btn {
-    width: 100%;
-  }
-}
-
 
 .loading-message {
   text-align: center;
@@ -631,59 +531,9 @@
   cursor: pointer;
 }
 
-
-/* Navbar Search */
-.search-form {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.search-form input {
-  width: 180px;
-  padding: 9px 12px;
-  border: 1px solid #444;
-  border-radius: 6px;
-  outline: none;
-  background: #25252d;
-  color: white;
-}
-
-.search-form input:focus {
-  border-color: #e50914;
-}
-
-.search-form button {
-  padding: 9px 14px;
-  border: none;
-  border-radius: 6px;
-  background: #e50914;
-  color: white;
-  cursor: pointer;
-}
-
-.search-form button:hover {
-  background: #b80710;
-}
-
-.search-results-section {
-  margin-top: 25px;
-}
-
-@media (max-width: 768px) {
-  .search-form {
-    width: 100%;
-    margin: 10px 0;
-  }
-
-  .search-form input {
-    flex: 1;
-    min-width: 0;
-  }
-}
-
-
-/* Individual Show Details Page */
+/* ============================= */
+/* INDIVIDUAL SHOW DETAILS PAGE */
+/* ============================= */
 
 .show-page {
   min-height: 70vh;
@@ -773,24 +623,10 @@
   color: #e50914;
 }
 
-@media (max-width: 768px) {
-  .show-detail-container {
-    flex-direction: column;
-  }
+/* ============================= */
+/* CAST SECTION */
+/* ============================= */
 
-  .show-detail-poster {
-    flex: 1;
-    width: 100%;
-    max-width: 300px;
-  }
-
-  .show-detail-content h1 {
-    font-size: 28px;
-  }
-}
-
-
-/* Cast Section */
 .show-cast-section {
   margin-top: 50px;
   padding: 20px 0;
@@ -836,4 +672,402 @@
 .cast-card p {
   color: #aaa;
   font-size: 13px;
+}
+
+/* ============================= */
+/* RESPONSIVE DESIGN */
+/* ============================= */
+
+/* Laptop and Tablet */
+
+@media (max-width: 1024px) {
+  .hero {
+    gap: 25px;
+  }
+
+  .show-card {
+    flex: 0 0 175px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: center;
+    padding: 18px 5%;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .search-form {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .search-form input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 35px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .show-row {
+    gap: 15px;
+  }
+
+  .show-card {
+    flex: 0 0 165px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .show-detail-container {
+    flex-direction: column;
+  }
+
+  .show-detail-poster {
+    flex: 1;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .show-detail-content h1 {
+    font-size: 28px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 600px) {
+  .genre-section {
+    padding: 25px 5%;
+  }
+
+  .genre-section h2 {
+    font-size: 20px;
+  }
+
+  .genre-buttons {
+    gap: 8px;
+  }
+
+  .genre-btn {
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+
+  .show-modal {
+    flex-direction: column;
+    max-width: 380px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px 18px;
+    gap: 15px;
+  }
+
+  .modal-poster {
+    width: 150px;
+    max-height: 210px;
+  }
+
+  .modal-content h2 {
+    font-size: 22px;
+  }
+
+  .modal-details {
+    gap: 10px;
+  }
+
+  .modal-watchlist-btn {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .navbar {
+    gap: 15px;
+    padding: 18px 5%;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  .search-form button {
+    padding: 10px;
+  }
+
+  .hero {
+    padding: 30px 5%;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .show-section {
+    padding: 25px 5%;
+  }
+
+  .show-section h2 {
+    font-size: 20px;
+  }
+
+  .show-row {
+    gap: 12px;
+  }
+
+  .show-card {
+    flex: 0 0 140px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/* ============================= */
+/* WEEK 4 - MY WATCHLIST PAGE */
+/* ============================= */
+
+.watchlist-page {
+  min-height: 75vh;
+  padding: 45px 6%;
+  background: #101014;
+  color: white;
+}
+
+.watchlist-page h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: white;
+}
+
+.watchlist-page > a {
+  display: inline-block;
+  color: #e50914;
+  text-decoration: none;
+  margin-bottom: 30px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.watchlist-page > a:hover {
+  color: #ff4b55;
+}
+
+/* Watchlist Grid */
+
+.watchlist-page .show-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Watchlist Cards */
+
+.watchlist-page .show-card {
+  width: 100%;
+  min-width: 0;
+  background: #1d1d25;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.watchlist-page .show-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(229, 9, 20, 0.2);
+}
+
+.watchlist-page .show-card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+}
+
+.watchlist-page .card-info {
+  padding: 14px;
+}
+
+.watchlist-page .card-info h3 {
+  color: white;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Remove Button */
+
+.watchlist-page .card-watchlist-btn {
+  width: calc(100% - 28px);
+  margin: 0 14px 14px;
+  padding: 11px;
+  background: #e50914;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.watchlist-page .card-watchlist-btn:hover {
+  background: #b80710;
+}
+
+/* Empty Watchlist */
+
+.watchlist-page > p {
+  background: #1d1d25;
+  color: #bbb;
+  text-align: center;
+  padding: 45px 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+/* Watchlist Responsive */
+
+@media (max-width: 768px) {
+  .watchlist-page {
+    padding: 35px 5%;
+  }
+
+  .watchlist-page .show-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 18px;
+  }
+
+  .watchlist-page .show-card img {
+    height: 230px;
+  }
+}
+
+@media (max-width: 480px) {
+  .watchlist-page h1 {
+    font-size: 26px;
+  }
+
+  .watchlist-page .show-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .watchlist-page .show-card img {
+    height: 190px;
+  }
+
+  .watchlist-page .card-info {
+    padding: 10px;
+  }
+
+  .watchlist-page .card-info h3 {
+    font-size: 14px;
+  }
+
+  .watchlist-page .card-watchlist-btn {
+    width: calc(100% - 20px);
+    margin: 0 10px 10px;
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+}
+
+
+/* ============================= */
+/* WEEK 4 - STAR RATING */
+/* ============================= */
+
+.star-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.rating-label {
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stars {
+  display: flex;
+  gap: 5px;
+}
+
+.star {
+  background: transparent;
+  border: none;
+  color: #666;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.star:hover {
+  color: #ffc107;
+  transform: scale(1.2);
+}
+
+.star.active {
+  color: #ffc107;
+}
+
+.rating-value {
+  color: #bbb;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .star-rating {
+    gap: 8px;
+  }
+
+  .star {
+    font-size: 24px;
+  }
 }
